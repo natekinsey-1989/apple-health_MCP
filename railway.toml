@@ -1,0 +1,13 @@
+[build]
+builder = "NIXPACKS"
+
+[deploy]
+startCommand = "node index.js"
+healthcheckPath = "/health"
+healthcheckTimeout = 30
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
+
+# IMPORTANT: Attach a Railway Volume mounted at /data
+# Then set DB_PATH=/data/health.db in environment variables.
+# Without a volume, SQLite data resets on every deploy.
